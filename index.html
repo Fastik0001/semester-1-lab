@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Менеджер бронювань готелю «Поділля» — Node.js HTTP</title>
+    <title>Менеджер бронювань готелю «Поділля»</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,9 +14,9 @@
     <header class="header">
         <div class="header-glow"></div>
         <div class="header-content">
-            <span class="header-tag">Node.js HTTP Server • Client-Server</span>
+            <span class="header-tag"> Boutique Hotel Management</span>
             <h1>Менеджер бронювань готелю «Поділля»</h1>
-            <p>Клієнт-серверна система управління бронюваннями (REST API + JSON)</p>
+            <p>Контроль зайнятості номерного фонду, перевірка конфлікту дат та управління бронюваннями</p>
         </div>
     </header>
 
@@ -22,12 +25,14 @@
             <div class="stat-card">
                 <div class="stat-icon blue">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-                        <rect x="9" y="3" width="6" height="4" rx="1"/>
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
                 </div>
                 <div>
-                    <span class="stat-label">Усього бронювань</span>
+                    <span class="stat-label">Активних бронювань</span>
                     <strong id="total-bookings" class="stat-value">0</strong>
                 </div>
             </div>
@@ -35,7 +40,8 @@
             <div class="stat-card">
                 <div class="stat-icon amber">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 7v11m0-4h18m0 4v-8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2"/>
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
                     </svg>
                 </div>
                 <div>
@@ -47,12 +53,12 @@
             <div class="stat-card">
                 <div class="stat-icon green">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22 4 12 14.01 9 11.01"/>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
                     </svg>
                 </div>
                 <div>
-                    <span class="stat-label">Вільних без броні</span>
+                    <span class="stat-label">Вільні без броні</span>
                     <strong id="free-rooms" class="stat-value">6</strong>
                 </div>
             </div>
@@ -60,10 +66,8 @@
             <div class="stat-card">
                 <div class="stat-icon purple">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                        <line x1="16" y1="2" x2="16" y2="6"/>
-                        <line x1="8" y1="2" x2="8" y2="6"/>
-                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
                 </div>
                 <div>
@@ -75,20 +79,21 @@
 
         <section class="card">
             <div class="section-header-row">
-                <h2 class="section-title">Номерний фонд готелю</h2>
-                <p class="section-subtitle">Натисніть на картку номера, щоб швидко обрати його у формі бронювання</p>
+                <div>
+                    <h2 class="section-title">Номерний фонд готелю</h2>
+                    <p class="section-subtitle">Натисніть на картку номера, щоб швидко обрати його для бронювання</p>
+                </div>
             </div>
-            <div id="rooms-grid" class="rooms-grid"></div>
+            <div id="rooms-grid" class="rooms-grid">
+            </div>
         </section>
 
         <section id="booking-form-section" class="card form-section">
-            <h2 id="form-title" class="section-title">Додати нове бронювання</h2>
+            <h2 class="section-title">Оформлення нового бронювання</h2>
             <form id="booking-form" class="booking-form">
-                <input type="hidden" id="edit-id" value="">
-
                 <div class="form-group">
                     <label for="guest-name">ПІБ гостя</label>
-                    <input type="text" id="guest-name" placeholder="Введіть прізвище та ім'я" required>
+                    <input type="text" id="guest-name" placeholder="Наприклад: Коваленко Олександр" required>
                 </div>
 
                 <div class="form-group">
@@ -114,38 +119,40 @@
                 </div>
 
                 <div class="form-actions">
-                    <button type="button" id="cancel-edit-btn" class="btn btn-outline hidden">Скасувати редагування</button>
                     <button type="button" id="check-btn" class="btn btn-secondary">Перевірити доступність</button>
-                    <button type="submit" id="submit-btn" class="btn btn-primary">+ Додати бронювання</button>
+                    <button type="submit" class="btn btn-primary">+ Забронювати номер</button>
                 </div>
             </form>
 
             <div id="status-message" class="status-message hidden"></div>
         </section>
 
-        <section class="card">
+        <section class="card table-section">
             <div class="table-header">
                 <div>
-                    <h2 class="section-title">Список бронювань (дані із сервера)</h2>
-                    <p class="section-subtitle">Усі зміни синхронізуються з Node.js HTTP-сервером</p>
+                    <h2 class="section-title">Активні бронювання</h2>
+                    <p class="section-subtitle">Фільтруйте список за конкретним номером або датою проживання</p>
                 </div>
+
                 <div class="filters">
                     <div class="filter-item">
-                        <label for="filter-room">Фільтр за номером</label>
+                        <label for="filter-room">Номер кімнати</label>
                         <select id="filter-room">
                             <option value="all">Усі номери</option>
-                            <option value="101">№ 101</option>
-                            <option value="102">№ 102</option>
-                            <option value="201">№ 201</option>
-                            <option value="202">№ 202</option>
-                            <option value="301">№ 301</option>
-                            <option value="302">№ 302</option>
+                            <option value="101">№ 101 — Стандарт</option>
+                            <option value="102">№ 102 — Стандарт (2-міс.)</option>
+                            <option value="201">№ 201 — Напівлюкс</option>
+                            <option value="202">№ 202 — Напівлюкс Плюс</option>
+                            <option value="301">№ 301 — Люкс</option>
+                            <option value="302">№ 302 — Апартаменти</option>
                         </select>
                     </div>
+
                     <div class="filter-item">
-                        <label for="filter-date">Фільтр за датою</label>
+                        <label for="filter-date">Дата проживання</label>
                         <input type="date" id="filter-date">
                     </div>
+
                     <button type="button" id="reset-filters-btn" class="btn btn-outline">Скинути</button>
                 </div>
             </div>
@@ -157,19 +164,20 @@
                             <th>ID</th>
                             <th>Гість</th>
                             <th>Номер</th>
-                            <th>Дата заїзду</th>
-                            <th>Дата виїзду</th>
-                            <th>Ночей</th>
+                            <th>Заїзд</th>
+                            <th>Виїзд</th>
+                            <th>Тривалість</th>
                             <th>Статус</th>
                             <th>Дії</th>
                         </tr>
                     </thead>
-                    <tbody id="bookings-tbody"></tbody>
+                    <tbody id="bookings-tbody">
+                    </tbody>
                 </table>
             </div>
         </section>
     </main>
 
-    <script src="script.js" defer></script>
+    <script src="script.js"></script>
 </body>
 </html>
